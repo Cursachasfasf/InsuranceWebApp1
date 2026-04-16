@@ -29,7 +29,7 @@ namespace InsuranceWebApp.Models
         [StringLength(50)]
         public string status { get; set; } = null!;
 
-        // навигационные свойства
+       
         public Client? Client { get; set; }
         public InsuranceProduct? Product { get; set; }
         public Employee? Employee { get; set; }

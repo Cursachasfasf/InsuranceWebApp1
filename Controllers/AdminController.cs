@@ -69,9 +69,9 @@ namespace InsuranceWebApp.Controllers
                 return RedirectToAction(nameof(Users));
             }
 
-            // Получаем текущие роли
+            
             var currentRoles = await _userManager.GetRolesAsync(user);
-            // Удаляем все текущие роли
+            
             var removeResult = await _userManager.RemoveFromRolesAsync(user, currentRoles);
             if (!removeResult.Succeeded)
             {
@@ -79,7 +79,7 @@ namespace InsuranceWebApp.Controllers
                 return RedirectToAction(nameof(Users));
             }
 
-            // Добавляем новую роль
+           
             var addResult = await _userManager.AddToRoleAsync(user, role);
             if (addResult.Succeeded)
             {
